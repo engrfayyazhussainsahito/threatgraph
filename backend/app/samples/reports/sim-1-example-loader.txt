@@ -1,0 +1,30 @@
+[SIMULATED] Threat report: EXAMPLE-LOADER campaign (synthetic)
+=====================================================================
+SIMULATED DATA. This report is fictional, written to test ThreatGraph AI.
+Every indicator uses reserved documentation ranges (RFC 5737, RFC 2606).
+None of it describes a real actor, victim or infrastructure.
+
+Summary
+-------
+A fictional loader, "EXAMPLE-LOADER", is delivered by e-mail attachments sent
+from billing@invoices-example.com. After execution it contacts
+hxxps://update[.]cdn-sync[.]example[.]net/gate.php and the address 203.0.113.45
+over TCP/443. A second address, 198.51.100[.]23, hosts the fictional stage-2
+module. Analysts may also see lookups of staging.example.org.
+
+File indicators
+---------------
+stage1 payload  SHA-256 77e0fa76ba904f151a4492df3a6b7cb61b5bde0006ab6f5102220e4cd78b92cd
+stage2 module   SHA-256 6361fd1b8baef17dbf383bf0ef7b963a9a91becf193480416eef905e3a6f5d86
+(Both values are hashes of labeled synthetic strings, not of real files.)
+
+Related reference
+-----------------
+The write-up cites CVE-2024-3094 purely as an example of a vulnerability
+identifier; the fictional loader does not exploit it.
+
+Notes
+-----
+The tool reports itself as version 2.4.1.7 and keeps settings in config.py.
+Neither of those is an indicator. Internal test host 10.0.0.5 was used by the
+fictional lab and is not part of the campaign.

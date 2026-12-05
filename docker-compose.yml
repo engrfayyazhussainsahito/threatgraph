@@ -1,0 +1,45 @@
+# SQLite (default, zero setup):
+#   cp .env.example .env   # set TG_SECRET_KEY (32+ chars)
+#   docker compose up --build
+#
+# PostgreSQL:
+#   set in .env:  TG_DATABASE_URL=postgresql+psycopg://threatgraph:threatgraph@db:5432/threatgraph
+#   docker compose --profile postgres up --build
+services:
+  app:
+    build: .
+    image: threatgraph:dev
+    ports:
+      - "8000:8000"
+    environment:
+      TG_ENV: production
+      TG_SECRET_KEY: ${TG_SECRET_KEY:?set TG_SECRET_KEY (32+ characters) in .env}
+      TG_DATABASE_URL: ${TG_DATABASE_URL:-sqlite:////app/data/threatgraph.db}
+      # Set to true when serving over HTTPS (browsers drop Secure cookies over plain http).
+      TG_COOKIE_SECURE: ${TG_COOKIE_SECURE:-false}
+    volumes:
+      - tg-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: threatgraph
+      POSTGRES_PASSWORD: ${TG_DB_PASSWORD:-threatgraph}
+      POSTGRES_DB: threatgraph
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U threatgraph"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tg-data:
+  pg-data:

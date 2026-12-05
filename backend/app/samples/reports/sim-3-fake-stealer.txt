@@ -1,0 +1,18 @@
+[SIMULATED] Advisory: FAKE-STEALER indicators (synthetic)
+=====================================================
+SIMULATED DATA. Fictional advisory for testing; reserved ranges only.
+
+Indicators of compromise
+------------------------
+Dropper MD5     fcf06c6f8099d748de08fdf84a8f7588
+Dropper SHA-1   d4c6f5a68de4a24b884d7ea1a6d9cc15cb099cef
+Dropper SHA-256 5d1f9ee0095a92e397a30b5c072ca1357372fe8e2624d3487d1887ec08e1b650
+Exfil URL       hxxp://exfil[.]stealer-example[.]org:8080/upload?id=42
+Exfil IP        192.0.2.77
+Operator domain stealer-example.org
+Reference       CVE-2023-4863
+
+Not indicators (the extractor should skip or tag these)
+------------------------------------------------------
+Library version 1.2.3.4 shipped with the sample, script run.sh, and module utils.py.
+Loopback 127.0.0.1 and the documentation host example.com appear in the logs.
